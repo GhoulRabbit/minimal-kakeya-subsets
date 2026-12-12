@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ca}{2^\omega}
+\newcommand{\amb}{\symbf{\Delta}^{0}_{2}}
+\newcommand{\ana}{\symbf{\Sigma}^{1}_{1}}
+\newcommand{\high}{\symbf{\Sigma}^{2}_{1}}
+\newcommand{\ka}{\mathcal K}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SAT}{\operatorname{Sat}}
+\newcommand{\Min}{\operatorname{MinK}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\proj}{\operatorname{pr}}
+\hypersetup{pdftitle={Minimal Kakeya subsets and the complexity of their existence},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Minimal Kakeya subsets and the complexity\\ of their existence\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We construct a planar set, both $F_\sigma$ and $G_\delta$, containing a full line of every real slope and having no inclusion-minimal subset with this property. This answers a question of Liang Yu. Its Kakeya subsets, ordered by inclusion, are exactly the infinite subsets of a sequence of points added to a fixed set. More generally, we realize the vertex covers of a hypergraph by Kakeya subsets, preserving the second ambiguous Borel class in the point and line spaces. Existence of a minimal subset is $\high$-complete under continuous reductions, even with countably many lines per slope and all deletable points on a fixed zero-dimensional compact set. For a single fixed Borel code the answer can therefore be equivalent to the continuum hypothesis. With finitely many lines per slope a minimal subset always exists, but even two alternatives suffice to preclude a Borel one.
+
+\section{A point that completes many lines}
+
+Write $L(a,b)=\{(x,ax+b):x\in\R\}$. We use the convention of Liang Yu in \cite[\S4, pp.~7--8]{tian}. A set $A\subseteq\R^2$ is \emph{Kakeya} if for each $a\in\R$ some $L(a,b)$ lies in $A$. Put
+\[
+ \lin(A)=\{(a,b):L(a,b)\subseteq A\}, \qquad
+ \ka(A)=\{B\subseteq A:B\text{ is Kakeya}\}.
+\]
+A minimal member of $\ka(A)$ must cease to be Kakeya on losing any one of its points. This is equivalent to minimality under arbitrary proper inclusion, by monotonicity. No definability condition is imposed on $B$. Section~\ref{sec:vertical} treats the convention requiring a vertical line as well.
+
+Yu asks in Problem~4.2 whether every Borel Kakeya set has a minimal Kakeya subset. The same passage credits Yinghe Peng with an example without a minimal subset. We take the Borel question as posed there. Here the whole inclusion order can be prescribed.
+
+\begin{theorem}\label{th:tail}
+There exist a planar set $K$ and a sequence of distinct points $p_1,p_2,\ldots$ on the horizontal axis, all outside $K$, such that $A=K\cup\{p_m:m\ge1\}$ satisfies
+\[
+ \ka(A)=\{K\cup\{p_m:m\in I\}: I\subseteq\N\text{ is infinite}\}.
+\]
+Both $A$ and $\lin(A)$ are $F_\sigma$ and $G_\delta$. Every slope has at most countably many lines in $A$, and only countably many slopes have more than one. In particular, $\ka(A)$ has no minimal member.
+\end{theorem}
+
+Here and below $\N=\{1,2,\ldots\}$ and $\omega$ starts at zero. To produce the order in the theorem, choose slopes $c_n$ so that a single condition at each $c_n$ suffices.
+\[
+ \text{At least one of }p_n,p_{n+1},\ldots\text{ is present.}
+\]
+A point $p_m$ is to complete one line of each slope $c_1,\ldots,c_m$. All other points of these lines must be compulsory. The difficulty is that covering all those points by compulsory lines might complete another line of slope $c_n$ or destroy the very property that made a line compulsory.
+
+We use a pencil through the origin with a closed set of directions removed. The remaining pencil covers each desired line except where it crosses an omitted direction. At every such crossing off the horizontal axis we place a line of a new slope. To detect any unintended line $\ell$, we intersect it with a line through the origin whose slope is transcendental over the coefficients of $\ell$. Control of the Borel class requires a second argument. On each omitted line of the pencil we arrange that a given point lies on \emph{at most one} of the new lines, even if every possible incidence is activated at once.
+
+\subsection{The complexity of the question}
+
+Write $\amb$ for the sets that are both $F_\sigma$ and $G_\delta$. A set of parameters $P\subseteq\Ca$ belongs to $\high$ if
+\begin{equation}\label{eq:logic}
+ p\in P \quad\Longleftrightarrow\quad
+ \exists X\subseteq\Ca\ \varphi(p,X),
+\end{equation}
+where $\varphi$ is a formula of second-order arithmetic with $X$ as a predicate and with fixed real parameters allowed. Thus after the initial quantifier all quantifiers range over numbers and reals. This is the third-order convention, as in \cite[\S1]{nielsen} for sentences and \cite[\S2.4]{frz} for languages, here with real inputs and continuous reductions. A single $X$ can encode any finite list of such predicates by tagging. We use ordinary ZFC throughout.
+
+\begin{theorem}\label{th:main}
+The set of $F_\sigma$ codes in the plane whose interpretations contain a minimal Kakeya subset is $\high$-complete. There is a single family $(A_z)_{z\in\Ca}$ for which the parameter set with this property is already $\high$-complete, subject to all of the following restrictions.
+\begin{enumerate}
+\item Both $\{(z,x):x\in A_z\}$ and $\{(z,a,b):L(a,b)\subseteq A_z\}$ are $\amb$. Codes for each set and its complement as countable unions of closed sets can be supplied continuously in $z$.
+\item Every $A_z$ is Kakeya. At each slope there are at most countably many lines, with a unique line outside a fixed compact set of slopes of Hausdorff dimension zero.
+\item Every $B\in\ka(A_z)$ contains $A_z\setminus P$ for a fixed compact $P$ of Hausdorff dimension zero on the horizontal axis. Every such $B$ contains the same dense open set of full planar measure.
+\end{enumerate}
+\end{theorem}
+
+Even a fixed code can be sensitive to a change of universe. We give an example for which existence of a minimal Kakeya subset is equivalent over ZFC to the continuum hypothesis. The code is interpreted afresh in each universe, as usual for Borel sets. The same construction shows why quantification over an arbitrary subset in Yu's question matters.
+
+\subsection{Finite multiplicity}
+
+\begin{proposition}\label{pr:finite}
+If $A$ is Kakeya and the set of intercepts at each slope in $\lin(A)$ is finite, then $A$ has a minimal Kakeya subset.
+\end{proposition}
+\begin{proof}
+In a nonempty chain in $\ka(A)$, the surviving intercepts at a fixed slope form a chain of nonempty subsets of a finite set. A member of least cardinality is contained in every member. Thus the intersection of the chain contains a line at every slope. Apply Zorn's lemma in reverse inclusion order.
+\end{proof}
+
+There is no need for a uniform finite bound. We will see that even with the uniform bound two, all minimal subsets can have nonmeasurable traces on a common Cantor set. Theorem~\ref{th:tail} shows that the first infinite multiplicity already permits outright failure of existence.
+
+\section{Realizing vertex covers in the plane}\label{sec:real}
+
+Take two copies $C,V$ of Cantor space and a compact metrizable parameter space $Z$. A relation $H\subseteq Z\times C\times V$ specifies at $z$ a hypergraph with vertex set $V$ and edges $H_{z,c}=\{v:(z,c,v)\in H\}$. A vertex cover is a set $D\subseteq V$ meeting every edge. We allow repetitions and isolated vertices. We always require each edge to be nonempty. We use this convention for covers as in \cite{cs}. The dual convention of covering the vertices by a subfamily of edges occurs in \cite{bz}. A vertex cover becomes an edge cover upon transposing the incidence relation.
+
+\begin{theorem}[Realization]\label{th:real}
+Suppose $H$ is $\amb$. One can identify $C,V$ with disjoint Cantor subsets of $(1,2)$ and construct a jointly $\amb$ family $K_z$, disjoint from the points $P_v=(v,0)$, with the following properties. Let
+\[
+ B_z(D)=K_z\cup\{P_v:v\in D\},\qquad A_z=B_z(V).
+\]
+Then $D\mapsto B_z(D)$ is an order isomorphism of the vertex covers of $H_z$ onto $\ka(A_z)$. For every $D\subseteq V$ the lines of slope $c\in C$ in $B_z(D)$ are precisely
+\begin{equation}\label{eq:lines}
+ y=c(x-v),\qquad v\in D\cap H_{z,c}.
+\end{equation}
+Every other real slope has exactly one line, lying in $K_z$. The relation $(z,a,b)$ of membership in $\lin(A_z)$ is $\amb$.
+
+The sets $C,V$ can be chosen of Hausdorff dimension zero. All $K_z$ contain a common dense open set of full measure. The same assertions hold with $V$ in the definition of $A_z$ replaced by a $\amb$ subset $V_0$ containing all vertices in the edges, using $D\subseteq V_0$.
+\end{theorem}
+
+We prove the theorem in three steps. First we specify all lines used for $K_z$. Next we identify every complete line in $B_z(D)$. Finally we prove the regularity assertions.
+
+\subsection{The missing directions}
+
+Fix an algebraically independent Cantor set $J\subset(1,2)$ of Hausdorff dimension zero. Here independence means that a nonzero rational polynomial evaluated at a tuple of distinct elements never vanishes. For completeness, enumerate the nonzero polynomials and construct a binary tree of nested rational closed intervals. At level $n$ choose two disjoint subintervals inside each preceding interval, of lengths below $2^{-n^2}$. Require each of the first $n$ polynomials to avoid zero on every product of the appropriate number of pairwise distinct level intervals. To do this, choose the centers simultaneously outside the finitely many polynomial zero sets and diagonals, then shrink the intervals. Each forbidden polynomial in the centers is nonzero, since it is evaluated on distinct variables. This proves the assertion by the level covers and separation of any finite tuple at a sufficiently late level. It is the usual perfect independence argument \cite{myc} with a diameter bound.
+
+Partition $J$ into disjoint nonempty clopen pieces
+\[
+ C,\quad V,\quad R,\quad F_0,\quad F_1,\quad F_2,\quad U.
+\]
+Each is a Cantor set. The piece $U$ is kept out of the field calculations. Write $F=\bigcup_iF_i$ and let $T$ be the following closed set of directions in the real projective line.
+\[
+ T=\{0,\infty\}\cup C\cup R\cup F.
+\]
+For $r$ finite let $D_r=L(r,0)$ and let $D_\infty$ be the vertical axis. Put
+\[
+ O=(0,0),\qquad W=\bigcup_{r\in T}D_r,\qquad
+ S=(\R^2\setminus W)\cup\{O\}.
+\]
+Then $W$ is closed by compactness of $T$, or by continuity of the direction map off $O$. The complement is dense and conull by the angular description and polar integration. The set $S$ consists of the full lines through $O$ in all directions outside $T$.
+
+For $c\in C,v\in V$ write $M_{c,v}$ for $y=c(x-v)$. It meets $D_0$ in $P_v$, misses $D_c$, and meets every other $D_t$ in
+\begin{equation}\label{eq:q}
+ q(c,v,t)=
+ \begin{cases}
+ \displaystyle\left(\frac{cv}{c-t},\frac{cvt}{c-t}\right),&t\ne\infty,\\[6pt]
+ (0,-cv),&t=\infty .
+ \end{cases}
+\end{equation}
+We cover these latter intersections when $(z,c,v)\in H$. The point $P_v$ will be left free.
+
+Divide $T\setminus\{0\}$ into three compact clopen pieces
+\[
+ T_0=F_0\cup C\cup R\cup\{\infty\},\qquad T_1=F_1,\qquad T_2=F_2.
+\]
+Fix homeomorphisms with indices read modulo three,
+\begin{equation}\label{eq:color}
+ \eta_i:C\times V\times T_i\longrightarrow F_{i+1}.
+\end{equation}
+The domain is compact, metrizable and zero-dimensional with no isolated points, even on the piece $t=\infty$. Equivalently, one can tag the finitely many pieces by prefix codes and interleave binary coordinates. Write $f=\eta(c,v,t)$ for the union of these maps. In particular $t\ne f$. Two distinct assignments can never have the new slope of each equal to the input direction of the other. This is the reason for the three pieces.
+
+For $t\ne c$ place a potential line $N_f$ of slope $f$ through $q(c,v,t)$. Its intercept is
+\begin{equation}\label{eq:b}
+ b_f=
+ \begin{cases}
+ \displaystyle vc\,\frac{t-f}{c-t},&t\ne\infty,\\[5pt]
+ -vc,&t=\infty .
+ \end{cases}
+\end{equation}
+Say that $f$ is active at $z$ if $t\ne c$ and $(z,c,v)\in H$, using the unique preimage in \eqref{eq:color}. In particular every $f$ with $t=c$ is inactive. Define
+\begin{equation}\label{eq:base}
+ K_z=S\ \cup\!
+ \bigcup_{\text{$f$ active}}N_f\ \cup\!
+ \bigcup_{d\in\{0\}\cup R\cup\{f\in F:\,f\text{ inactive}\}} L(d,1).
+\end{equation}
+We call the nonradial lines in \eqref{eq:base} the prescribed lines. Each avoids $O$. From the construction,
+\begin{equation}\label{eq:allbut}
+ v\in H_{z,c}\quad\Longrightarrow\quad M_{c,v}\setminus\{P_v\}\subseteq K_z.
+\end{equation}
+The next argument verifies the converse assertions required for minimality.
+
+\subsection{Detecting every complete line}
+
+\begin{lemma}\label{lem:free}
+For every $z$ the set $K_z$ misses every $P_w$ with $w\in V$.
+\end{lemma}
+\begin{proof}
+The point is outside $S$ and misses each $L(d,1)$ since $d\ge0$. If $N_f$ passes through $P_w$, the equation
+\[
+ q_y(c,v,t)=f\big(q_x(c,v,t)-w\big)
+\]
+expresses $f$ in the field generated over $\Q$ by $c,v,w$ and, when finite, $t$. Indeed $q_y\ne0$. The slope $f$ is distinct from all these parameters, contrary to independence.
+\end{proof}
+
+\begin{lemma}\label{lem:recognition}
+The only full lines in $B_z(D)$ are the radial lines in $S$, the prescribed lines of \eqref{eq:base}, and the lines in \eqref{eq:lines}.
+\end{lemma}
+\begin{proof}
+Use the subfield $k=\Q(J\setminus U)$. All prescribed lines have coefficients in $k$. Each $D_r$, $r\in T$, meets $B_z(D)$ only in $k^2$, since a nonradial prescribed line is either parallel to $D_r$ or has a unique intersection found by field operations. Points $P_v$ and $O$ also lie in $k^2$. Taking one coordinate in $U$ shows that none of these $D_r$ is contained in $B_z(D)$.
+
+Now let $\ell\subseteq B_z(D)$ be a line missing $O$. Intersect it with two distinct $D_r$ for $r\in R$ avoiding its direction. The resulting two points are distinct and in $k^2$. Thus $\ell$ has an equation with coefficients in a field $\Q(E)$ for a finite $E\subset J\setminus U$. This argument applies to a vertical line as well.
+
+Choose $s\in R\setminus E$ distinct from the direction of $\ell$, and write $k_s=\Q(J\setminus\{s\})$. The intersection $p=\ell\cap D_s$ has nonzero first coordinate. If a line defined over $k_s$ goes through $p$ and differs from $\ell$, their intersection puts $p$ in $k_s^2$, hence $s=p_y/p_x\in k_s$, a contradiction. Consequently
+\begin{equation}\label{eq:test}
+  \text{any line through $p$ defined over $k_s$ must be $\ell$.}
+\end{equation}
+
+Since $p$ lies off $S$ and off the horizontal axis, a prescribed line covers it. A line $L(s,1)$ is parallel to $D_s$. Every other $L(d,1)$ used in \eqref{eq:base} is defined over $k_s$, as is any $N_f$ for which the input direction $t$ differs from $s$. In all these latter cases \eqref{eq:test} identifies $\ell$ as a prescribed line.
+
+The remaining possibility is $N_f$ with $t=s$. It meets $D_s$ precisely at $q(c,v,s)$, so $p$ also lies on $M_{c,v}$. Activity gives $v\in H_{z,c}$. The line $M_{c,v}$ is defined over $k_s$ and \eqref{eq:test} gives $\ell=M_{c,v}$. Now $P_v\in\ell$ forces $v\in D$ by Lemma~\ref{lem:free}. Conversely, \eqref{eq:allbut} gives the full line as soon as this point is added.
+\end{proof}
+
+At all slopes outside $C$ there is exactly one line in $A_z$. Their union is $K_z$. Hence every Kakeya subset contains $K_z$, and its remaining points specify $D$ uniquely. The slopes in $C$ are covered precisely when $D$ is a vertex cover. This proves the order assertion, including for arbitrary subsets. Restricting the available vertices to $V_0$ removes no prescribed line or line corresponding to an edge incidence.
+
+\subsection{Regularity on the omitted lines of the pencil}
+
+The parameterization of the prescribed lines readily gives $F_\sigma$ sets. The reverse description of their complement has a separate issue. A point may belong to many lines, and a projection of a $G_\delta$ set need not be Borel. We give the needed uniqueness argument on $W$.
+
+\begin{lemma}\label{lem:unique}
+For distinct $f,g\in F$ for which the two potential lines are defined, $N_f\cap N_g$ misses $W$.
+\end{lemma}
+\begin{proof}
+Use coordinates on $D_r$ given by $x$ for finite $r$ and $y$ for $r=\infty$. Suppose both lines meet $D_r$ at the same point. Then $r\ne f,g$. The coordinate of $N_f\cap D_r$ is
+\[
+ h_f(r)=
+ \begin{cases}
+ b_f/(r-f),&r\ne\infty,\\
+ b_f,&r=\infty .
+ \end{cases}
+\]
+Writing $\eta^{-1}(f)=(c,v,t)$, the expression for finite $r,t$ is
+\[
+ h_f(r)=\frac{vc}{c-t}\,\frac{t-f}{r-f}.
+\]
+When $r\ne t$ this is a nonconstant fractional linear function of $f$ over $\Q(J\setminus\{f\})$. The same conclusion follows directly from \eqref{eq:b} when exactly one of $r,t$ is infinite. Therefore for $r\ne t$ the number $h_f(r)$ lies outside that field.
+
+Let $\eta^{-1}(g)=(c',v',t')$. When $r=t'$, the coordinate of the second line is that of $q(c',v',r)$ and is independent of both $f$ and $g$, since $r\ne f,g$. Thus equality with $r\ne t$ would require $r\ne t'$ and $t'=f$, the only other way $f$ can occur in the expression for $h_g(r)$. Interchanging the two lines then gives $t=g$. This two-cycle is excluded by \eqref{eq:color}.
+
+We are left with $r=t=t'$. The intersection points are now the two points in \eqref{eq:q}. Their equality forces $v=v'$ by independence, since the coefficient of $v$ is nonzero and involves no member of $V$. The common point is off $D_0$. It and $P_v$ determine a unique line, giving $c=c'$ and hence $f=g$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:real}]
+We use the following elementary observation. If $Y$ is compact metrizable, $X$ is metrizable and $E\subseteq X\times Y$ is closed with at most one witness $y$ for each $x$, projection is a homeomorphism of $E$ onto a closed subset of $X$. Indeed this projection is closed. A relatively $\amb$ part of $E$ therefore projects to an ambient $\amb$ subset of $X$.
+
+The activity predicate is jointly $\amb$ by \eqref{eq:color}. For the potential lines $N_f$, use $X=Z\times W$ and $Y=F$. The relation $p=(x,y)\in N_f$, including the requirement $t\ne c$, is closed. For finite $t$ write it without division as
+\[
+ (c-t)(y-fx)=vc(t-f).
+\]
+At $t=c$ the right side is nonzero, so the equation already excludes this case. At $t=\infty$ use $y-fx=-vc$ on a separate clopen piece. Lemma~\ref{lem:unique} supplies uniqueness. Restricting to active parameters now projects to a $\amb$ set.
+
+The lines $L(d,1)$ used in \eqref{eq:base} have a compact space of potential indices $\{0\}\cup R\cup F$ and a $\amb$ condition on those indices. On $x\ne0$ the index is recovered continuously as $(y-1)/x$. On $x=0$ the only point contributed is $(0,1)$, present for every $z$. This deals with all of $K_z$ on $W$ except the origin, which is always present. Adjoining the open complement of $W$ proves the joint assertion for $K_z$. The allowed axis points range over a closed set or a relatively $\amb$ part thereof.
+
+For the line relation, off $C$ one reads \eqref{eq:base} by slope. The graph of $b_f$ on its domain is closed by the same division-free equation, and one intersects with activity. At $c\in C$ the intercept $b$ recovers $v=-b/c$ continuously. Lemma~\ref{lem:recognition} and the $\amb$ hypothesis on $H$ complete the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:marks}
+In the realization, $B_z(D)$ is Borel if and only if $D$ is Borel in the available vertex space. All points at which an arbitrary Kakeya subset can differ from $A_z$ belong to the fixed compact set $\{P_v:v\in V\}$.
+\end{corollary}
+\begin{proof}
+Take the continuous preimage under $v\mapsto P_v$ in one direction. In the other, use the homeomorphism of $V$ onto its compact image and the Borel description of $K_z$.
+\end{proof}
+
+\section{Three multiplicity phenomena}\label{sec:examples}
+
+\subsection{An infinite sequence of deletable points}
+
+\begin{proof}[Proof of Theorem~\ref{th:tail}]
+Take distinct $c_n\to c_*$ in $C$, with the limit omitted from the sequence, and distinct $v_m\to v_*$ in $V$, also omitting the limit. Take a further $v_0$ outside the closed sequence in $V$. Use the edges
+\[
+ H_{c_n}=\{v_m:m\ge n\},\qquad
+ H_c=\{v_0\}\quad(c\notin\{c_n:n\ge1\}).
+\]
+The incidence relation is $\amb$. Indeed, each tail of the convergent sequence is locally closed, and the complement of the sequence of $c_n$ is the union of an open set and the limit point. Partitioning the first coordinate into the singletons $\{c_n\}$ and that complement expresses both the relation and its complement as $F_\sigma$ sets. The same reasoning applies to $V_0=\{v_0,v_1,\ldots\}$.
+
+Apply Theorem~\ref{th:real} with these available vertices. Absorb the compulsory $P_{v_0}$ into $K$ and put $p_m=P_{v_m}$. Meeting every tail of the sequence is equivalent to using infinitely many of its terms. Deleting any one selected term preserves this property.
+\end{proof}
+
+The abstract obstruction is elementary. In the dual formulation it is the increasing chain of finite initial segments used in \cite[p.~1]{bz}. The geometric content is that the implications between choices are exact even when one is permitted to make arbitrary point deletions.
+
+\subsection{Two alternatives per slope}
+
+\begin{theorem}\label{th:e0}
+There is a $\amb$ Kakeya set with at most two lines per slope such that minimal Kakeya subsets exist, but every one of them has a trace on a fixed Cantor set which is neither measurable for a fixed atomless Borel probability nor endowed with the relative Baire property.
+\end{theorem}
+
+\begin{proof}
+Identify $V$ with $\Ca$. Let $G$ be the countable group of finite subsets of $\omega$ under symmetric difference, acting by bit flips. Give each pair $(x,g)$ with $g\ne\varnothing$ the edge
+\[
+ \{x,gx\}.
+\]
+To index these edges by $C$, write Cantor space as the disjoint union of $0^n1\,\Ca$ for $n\in\omega$ and the point $0^\omega$. On the $n$th piece let the tail code $x$ and take the $n$th nonidentity element of $G$. At the remaining point repeat a fixed edge. The relation on each clopen piece is closed relative to that piece. It and its complement are $F_\sigma$ by the countable partition.
+
+The complement of a vertex cover is an independent set, meaning it contains no entire edge. Here such a set meets each orbit in at most one point. It is maximal exactly when it meets every orbit in exactly one point. A choice of representatives exists in ZFC. Thus the traces of minimal subsets from Theorem~\ref{th:real} are exactly the complements of transversals of eventual equality.
+
+For any such transversal $Y$, the translates $gY$ are disjoint and cover $\Ca$ because the action is free. The fair product probability is invariant. A measurable $Y$ of positive measure would have translates of arbitrarily large total measure, and measure zero would contradict coverage. Likewise, if $Y$ had the Baire property, some translate, and hence $Y$, would be nonmeager. Then $Y$ would be comeager in a basic cylinder. Flipping a coordinate beyond its prefix preserves that cylinder, contradicting disjointness. Transport the probability and topology to the marked Cantor set and take complements.
+\end{proof}
+
+The trace qualification is essential. All of these planar subsets contain a common conull open set and are themselves planar Lebesgue measurable.
+
+\subsection{Countably many choices in countably many directions}
+
+For a fixed enumeration of countably many vertices and edges, place the product topology on the binary incidence matrices. Restrict to matrices with nonempty rows. This is a $G_\delta$ subspace. We record the complexity within this particular family, to distinguish it from the effect of allowing uncountably many directions with choices.
+
+\begin{proposition}\label{pr:countable}
+For countable incidence matrices the property of admitting a minimal vertex cover is $\ana$-complete. The matrices can be realized uniformly by $\amb$ Kakeya sets, with only countably many slopes of multiplicity greater than one. Existence of a minimal Kakeya subset in this parameterization is therefore $\ana$-complete.
+\end{proposition}
+\begin{proof}
+A cover can be coded by a real, and minimality says that each selected vertex has an edge meeting the cover in that vertex alone. This is a Borel test in the code and matrix. For hardness let $T\subseteq\omega^{<\omega}$ be a tree, with the space of trees given its usual product topology. Use a vertex for each finite sequence, auxiliary vertices $d_i$ for $i\in\N$, and a vertex $e$. Give the following edges.
+\begin{enumerate}
+\item Include $\{e\}$, all incomparable pairs of nodes, and $\{s\}$ for $s\notin T$. Use $\{e\}$ in the slot for $\{s\}$ if $s\in T$.
+\item Include $\{d_i,s\}$ for $|s|\ge i$ and $\{d_i:i\ge n\}$ for each $n\in\N$.
+\end{enumerate}
+This is continuous in $T$. The nodes in an independent set form a chain in $T$. If their lengths are bounded, some $d_i$ above that bound is absent, since an independent set omits infinitely many $d_i$. Adding it preserves independence. Hence a maximal independent set yields a branch. Conversely all the initial segments of a branch, taken together, are maximal independent. They exclude each $d_i$ and every other node is incompatible with a branch segment. Ill-foundedness of trees on $\omega$ is $\ana$-complete \cite[Theorem~27.1]{kech}.
+
+For the uniform realization use the two convergent sequences of the preceding construction and the extra compulsory vertex $v_0$. On the product of the two countable sequences membership in each matrix entry is clopen in the matrix. Outside the product use the default singleton on unused rows and no extra incidences on used rows. This defines a jointly $\amb$ relation, even over the compact space of all matrices. Restrict to nonempty rows when applying the cover interpretation. The formulas defining the points and lines remain valid over the compact parameter space, with uncovered slopes on empty rows.
+\end{proof}
+
+\section{A complete satisfiability problem}\label{sec:logic}
+
+The next step is to allow continuum many requirements while keeping each geometric direction countable. We separate the logical coding from the passage to countable edges.
+
+A Boolean variable is indexed by $x\in\Ca$. A literal $(x,j)$, $j\in\{0,1\}$, asserts that the value at $x$ is $j$. Each $u\in\Ca$ indexes a clause. Given a relation $Q$ on triples $(u,x,j)$, a valuation $h:\Ca\to\{0,1\}$ satisfies all the clauses if
+\begin{equation}\label{eq:sat}
+ \forall u\in\Ca\ \exists x\in\Ca\quad Q(u,x,h(x)).
+\end{equation}
+An empty clause is false. The disjunction in a clause can have continuum many terms.
+
+\begin{lemma}\label{lem:sat}
+There is a fixed $F_\sigma$ relation $Q(z,u,x,j)$ such that the set $\SAT$ of $z\in\Ca$ admitting a valuation satisfying \eqref{eq:sat} for $Q_z$ is $\high$-complete.
+\end{lemma}
+\begin{proof}
+The upper bound follows by coding the ones of the valuation as $X$ in \eqref{eq:logic}. For the converse we first show that any formula in \eqref{eq:logic} can be tested by satisfiability of a relation $Q'(p,u,x,j)$ that is jointly $F_\sigma$.
+
+Use the two sorts $\omega$ and $\Ca$, with arithmetic relations on numbers, membership of a number in a real, equality, the input real and fixed real parameters. Arithmetic functions can be replaced by their graphs. In this language the atomic relations other than the unknown predicate $X$ are clopen or closed, with open or clopen complements. After relationalizing, calls to $X$ can be required to take a real variable as argument. Use negation, conjunction and existential quantification as the logical primitives.
+
+Introduce a Boolean variable $a_y$ for each $y\in\Ca$, to give the value of $X(y)$. For every occurrence $\psi$ of a subformula of $\varphi$ and every assignment $s$ to its free variables other than the distinguished parameters, use a further variable $b_{\psi,s}$. The following clauses impose the truth tables. We suppress the restriction of an assignment to the free variables of a child.
+\begin{enumerate}
+\item For a known atomic formula give a unit clause fixing its truth value. For $X(y)$ impose $b_{\psi,s}\leftrightarrow a_{s(y)}$ by the two implication clauses.
+\item For $b=\neg d$ use $b\lor d$ and $\neg b\lor\neg d$. For $b=d\land e$ use $\neg b\lor d$, $\neg b\lor e$, and $b\lor\neg d\lor\neg e$.
+\item For $b$ corresponding to $\exists w\,\theta$, with child values $d_t$ as $w$ ranges over its sort, use
+\[
+  \neg b\ \lor\bigvee_t d_t,\qquad b\lor\neg d_t\quad\text{for each }t.
+\]
+If the child omits $w$, the repeated literals give the same requirement.
+\item Require the root value to be true.
+\end{enumerate}
+A set $X$ witnessing \eqref{eq:logic} gives a valuation by semantic truth. Conversely induction on the finite syntax recovers the truth value of every subformula from any satisfying valuation, including at the existential quantifiers. The initial variables then yield a witness $X$.
+
+We spell out the topology of this translation. The index spaces for variables and clauses are countable disjoint unions of finite powers of $\Ca$, after fixing each finite tuple of number coordinates. Place each such piece in a separate clopen prefix cylinder and interleave real coordinates. A piece with no real coordinates uses one fixed point in its cylinder. The unused indices are a countable union of relatively open remainders and at most a limit singleton, using the prefix scheme $0^n1$ for countably many pieces. Give unused clause indices a tautology on a fixed variable. Unused variables may be assigned arbitrarily.
+
+On each pair of used pieces inclusion of a literal in a clause is determined by matching the subformula tags, equality of the relevant real coordinates, and at most an atomic test or its negation. In the large disjunction the child index itself supplies the extra real coordinate, when present. Thus this test uses no projection of a general Borel relation. These conditions and their complements are $F_\sigma$ on each piece, jointly with $p$. Taking the countable union gives the required relation $Q'$.
+
+Finally, let $z$ code countably many sets of finite pairs of equal-length binary strings, one for each $(j,n)$ with $n\in\omega$. We take
+\begin{align}
+ Q(z,u,x,j)&\quad\Longleftrightarrow\quad \exists n\ R_n(z,u,x,j),\label{eq:univ}\\
+ R_n(z,u,x,j)&\quad\Longleftrightarrow\quad
+ \forall k\quad z(j,n,u{\upharpoonright}k,x{\upharpoonright}k)=1.\nonumber
+\end{align}
+Each $R_n$ is closed. Write $Q'$ as a countable union of closed sets, separating the two bit values. For each component prescribe the corresponding bit of $z=z(p)$ to be one exactly when the length-$k$ cylinder specified by $p{\upharpoonright}k,u{\upharpoonright}k,x{\upharpoonright}k$ meets that component. Each bit depends on finitely many bits of $p$. Closedness gives $Q_{z(p)}=Q'_p$, as desired.
+\end{proof}
+
+\section{Countable edges and maximality}\label{sec:finish}
+
+An edge indexed by $u$ containing all the literals allowed in \eqref{eq:sat} could be uncountable. We instead arrange that a maximal independent set has to contain one allowed literal. The only infinite edges needed are tails of countable sequences.
+
+\begin{lemma}\label{lem:tails}
+There is a jointly $\amb$ relation $H\subseteq\Ca\times C\times V$ whose edges are singletons, pairs or countably infinite sets, for which $H_z$ has a minimal vertex cover exactly when $z\in\SAT$.
+\end{lemma}
+\begin{proof}
+Include two literal vertices $l_{x,0},l_{x,1}$ for every $x\in\Ca$ and a vertex $e$. For every clause $u$ include vertices $d_{u,i}$ for $i\in\N$. The edge slots are filled as follows.
+\begin{align*}
+ &\{e\},\qquad \{l_{x,0},l_{x,1}\}\quad (x\in\Ca),\\
+ &\{d_{u,i}:i\ge m\}\quad (u\in\Ca,\ m\in\N),\\
+ &\begin{cases}
+ \{d_{u,i},l_{x,j}\},&R_n(z,u,x,j),\\
+ \{e\},&\text{otherwise}
+ \end{cases}
+ \qquad (u,x\in\Ca,\ j<2,\ i\in\N,\ n\in\omega).
+\end{align*}
+In particular every edge slot is filled even for an empty clause. A satisfying valuation gives an independent set of all $l_{x,h(x)}$ and no other listed vertices. It is maximal. For each $u$, one true literal with a witnessing $n$ blocks the addition of \emph{every} $d_{u,i}$. The opposite literal at each $x$ is blocked by its pair and $e$ by its singleton.
+
+Conversely, let $I$ be maximal independent. Suppose for some $u$ there is no $l_{x,j}\in I$ with $Q(z,u,x,j)$. Infinitely many $d_{u,i}$ are missing by the tail edges. Adding one such vertex still leaves infinitely many missing and violates no pair. This contradicts maximality. Therefore every clause has a witnessing literal in $I$. In particular all $d_{u,i}$ are absent. The literal pairs enforce consistency, and maximality now fills in any variable lacking a chosen literal. This gives a satisfying valuation. Complementation exchanges maximal independent sets and minimal vertex covers.
+
+For the coding, use disjoint prefix pieces of $V$ for the two literal types and for each $i$ in the auxiliary type, assigning the limit singleton to $e$. For $C$ use one prefix piece for the literal pairs, one for each $m$ in the tails and one for each $(j,i,n)$ in the last line, with $u,x$ interleaved. Assign the limit singleton to the edge $\{e\}$. On every pair of pieces from $C,V$ the incidence condition is a finite Boolean combination of real coordinate equalities and the closed relation $R_n$. In the tail case the comparison $i\ge m$ is fixed by the pieces. Every piece is locally closed. Taking the countable unions for membership and nonmembership proves the joint $\amb$ assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Theorem~\ref{th:real} to Lemma~\ref{lem:tails}. The order isomorphism transfers minimality in both directions. The line multiplicities are read directly from the sizes of the edges. The remaining geometric claims follow from Theorem~\ref{th:real} and Corollary~\ref{cor:marks}.
+
+For precision, code a closed planar set by the complement of a union of rational open balls selected by bits of a real. A sequence of such codes specifies an $F_\sigma$ set. Every jointly closed subset of $\Ca\times\R^2$ has a continuous map to codes for its sections. Indeed, write the open complement as a union of basic rectangles $[s]\times U$, with $[s]$ a prefix cylinder and $U$ a rational ball. Index the output bits by \emph{pairs} $(s,U)$, repeating each ball as necessary. The bit is the indicator of $[s]$ for a rectangle in the union and zero otherwise. This gives a continuous map with the correct section. Taking products gives the assertion for joint $F_\sigma$ sets. Apply this to both sides of each jointly $\amb$ relation. This also specifies a fixed coding convention with repetitions, so continuity requires no decision about an infinite disjunction of bits.
+
+For the upper bound, membership of a point in the set given by a code $a$ is arithmetical in the code and a standard real name for the point. Code candidate sets of points by $X\subseteq\Ca$ using canonical names for points, for example signed integer parts and binary digits with the eventually-one expansions excluded. The conditions
+\[
+  X\subseteq A_a,\qquad
+  \forall s\ \exists b\ \forall x\ (x,sx+b)\in X,\qquad
+  \forall p\in X\ (X\setminus\{p\}\text{ fails the middle condition})
+\]
+involve only numbers and reals after $X$ is given. All quantifiers in the middle condition range over $\R$. They express exactly existence of a minimal Kakeya subset when prefixed by $\exists X$. This works for any fixed Borel family by allowing a real code for the family in the second-order formula. The lower bound follows from Lemma~\ref{lem:sat} and the continuous maps just constructed.
+\end{proof}
+
+\section{A fixed code for the continuum hypothesis}\label{sec:ch}
+
+\begin{corollary}\label{cor:ch}
+There is a fixed pair of $F_\sigma$ codes describing a Kakeya set and its complement, with the restrictions of Theorem~\ref{th:main}, such that in every forcing extension the interpreted set contains a minimal Kakeya subset exactly when CH holds there.
+\end{corollary}
+
+\begin{proof}
+We give the clauses explicitly, using the countable-section characterization of CH due to Sierpiński \cite{sier,simms}. Use variables $b(x,y,n)$ for $x,y\in\Ca$ and $n\in\omega$. A true value places $x$ in slot $n$ of a list associated with $y$. Require
+\begin{align}
+ &\bigvee_{n\in\omega}\big(b(x,y,n)\lor b(y,x,n)\big)
+    &&(x\ne y),\label{eq:ch1}\\
+ &\neg b(x,y,n)\lor\neg b(x',y,n)
+    &&(x\ne x').\label{eq:ch2}
+\end{align}
+Use tautologies for equal input coordinates in the exceptional cases. Thus the lists $S_y$ are countable and for every two distinct reals one belongs to the other's list.
+
+Under CH, well-order $\Ca$ in type $\omega_1$ and place each real's predecessors in its list. Conversely choose $E\subseteq\Ca$ of size $\aleph_1$. If CH fails, take
+\[
+ y\notin E\cup\bigcup_{x\in E} S_x.
+\]
+The displayed union has size at most $\aleph_1$. Then $E\subseteq S_y$, a contradiction. This also proves the equivalence using only countable disjunctions in the clause system.
+
+Code the indices by the prefix pieces of Lemma~\ref{lem:sat}. The conditions specifying occurrence in \eqref{eq:ch1}--\eqref{eq:ch2} use coordinate equalities and disagreements. A disagreement is the union over the first differing bit, so these clauses have a fixed decomposition into closed incidence pieces. Use these directly for $R_n$ in Lemma~\ref{lem:tails} and apply Theorem~\ref{th:real}.
+
+We explain why the same codes work after forcing. Choose the intervals for $J$ by a fixed rational construction as above and use prefix maps and interleaving in \eqref{eq:color}. The finitely many polynomial exclusions at each level persist for all branches through those intervals. The clauses use the same finite strings and equality tests. Each of the closed relations used in the construction is coded by countably many basic open rectangles for its complement. Where a compact witness space is projected away, a basic region with compact closure disjoint from the projection can be certified by a finite subcover of its product with the witness space. Such regions exhaust the complement by closedness. Equivalently, both projection and its omission are expressed by the corresponding compact tests. The projections in the regularity proof use only compact index spaces and countable unions of closed pieces. Continuous images of Cantor pieces use the same compact tests. Thus the point and complement codes obtained from these operations describe the displayed construction on the reals of the extension. The proofs of the two equivalences apply there without any restriction to old lists or old vertices.
+\end{proof}
+
+In particular the parameter set in Theorem~\ref{th:main} cannot be projective. Indeed every projective subset of Cantor space satisfies \eqref{eq:logic} with a vacuous initial quantifier. If the complete set lay at a fixed projective level, closure under continuous preimages would put all projective sets at that level, contradicting the universal-set diagonal argument \cite[\S37]{kech}. The fixed-code result gives a different assertion, about variation of truth for one input.
+
+\subsection{The vertical direction}\label{sec:vertical}
+
+For the convention including the vertical direction simply adjoin $D_\infty$ to each $K_z$ and $A_z$. This does not meet the marked points, and the two intersections used to recognize a line missing $O$ still occur on $D_r$ for $r\in R$ away from $O$. The same is true of the intersection in \eqref{eq:test}. Thus no new nonradial line is created. The other forbidden radial lines remain incomplete since their only intersection with $D_\infty$ is $O$. The vertical axis is now the unique vertical line and is compulsory. Its addition preserves both Borel descriptions. All assertions therefore persist for the full projective set of directions. The arguments use the extent of the lines twice, first to obtain two intersections in $k^2$ and then to make the fresh choice in \eqref{eq:test}. For unit segments neither intersection is assured.
+
+\section*{Acknowledgment}
+Zirun Nie asked for research on substantial open problems in mathematical logic and for a result whose method reaches beyond a single example. Astra, the GPT-6-family assistant in OpenAI Codex, selected Yu's question, devised the geometric realization and complexity reductions, checked the arguments and sources, and wrote the manuscript and the finite verification program.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bz}
+T. Banakh and D. van der Zypen, \href{https://arxiv.org/abs/1808.08067v2}{Minimal covers of hypergraphs}, arXiv:1808.08067v2 (2018).
+\bibitem{tian}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu and H. Zhang, \href{https://arxiv.org/abs/2608.26628v2}{Open problems in mathematical logic}, arXiv:2608.26628v2 (2026), \href{https://arxiv.org/pdf/2608.26628v2\#page=8}{Problem~4.2}.
+\bibitem{cs}
+T. Csernák and L. Soukup, \href{https://arxiv.org/abs/2103.10340}{Minimal vertex covers in infinite hypergraphs}, arXiv:2103.10340 (2021).
+\bibitem{frz}
+H. Frenkel, G. Regaud and M. Zimmermann, \href{https://lmcs.episciences.org/17736/pdf}{The complexity of second-order HyperLTL}, \emph{Log. Methods Comput. Sci.} 22 (2026), no.~1, article 26, 1--54.
+\bibitem{kech}
+A. S. Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}{Classical descriptive set theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{myc}
+J. Mycielski, \href{https://doi.org/10.4064/fm-55-2-139-147}{Independent sets in topological algebras}, \emph{Fund. Math.} 55 (1964), 139--147.
+\bibitem{nielsen}
+D. Saattrup Nielsen, \href{https://www.saattrupdan.com/notes/sigma2_1-absoluteness.pdf}{$\Sigma^2_1$-absoluteness}, expository notes, \S1.
+\bibitem{sier}
+W. Sierpiński, \href{https://doi.org/10.4064/fm-5-1-177-187}{Sur l'hypothèse du continu}, \emph{Fund. Math.} 5 (1924), 177--187.
+\bibitem{simms}
+J. C. Simms, \href{https://doi.org/10.1305/ndjfl/1039700694}{Another characterization of alephs: decompositions of hyperspace}, \emph{Notre Dame J. Formal Logic} 38 (1997), 19--36.
+\end{thebibliography}
+\end{document}

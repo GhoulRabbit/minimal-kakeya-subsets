@@ -1,0 +1,8 @@
+Formal polynomial checks on potential lines
+Axis exclusions: 138 anchor identities: 69
+Two-line comparisons on reserved directions: 48139
+Three-edge incidence matrices: 3746 minimal covers: 7363
+Signed three-clause systems: 4096 satisfiable: 3159
+Partial assignments tested against pairs: 36864
+Single additions to unblocked tail prefixes: 1022
+Finite and symbolic checks passed. The infinite arguments are in the paper.
