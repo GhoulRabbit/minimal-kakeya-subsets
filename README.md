@@ -1,37 +1,33 @@
 # Minimal Kakeya subsets and the complexity of their existence
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 12 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-14 · [Version 1, 2026-12-12](https://github.com/GhoulRabbit/minimal-kakeya-subsets/tree/51fb7dd3c7d629d80a79c91ac0ee786339153cc5)
 
-[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/minimal-kakeya-subsets/) · [TeX source](paper.tex)
+[Paper page](https://ghoulrabbit.github.io/minimal-kakeya-subsets/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## Does every Borel Kakeya set contain a minimal Kakeya subset?
+## Does every Borel Kakeya set in the plane contain a minimal Kakeya subset?
 
-No. A planar set that is both Fσ and Gδ contains a whole affine line of every real slope, yet every Kakeya subset still has a point one can remove. Its Kakeya subsets have exactly the inclusion order of the infinite subsets of the positive integers. The vertical direction can be included as well.
+No. Problem 4.2 of Liang Yu concerns whole affine lines of every real slope. The Kakeya subsets in Theorem 1.1 have the exact inclusion order of the infinite subsets of the positive integers. Even their full line sets are simultaneously Fσ and Gδ. Theorems 1.2 and 2.2 give the finite threshold and a countable test by crossings. With at most countably many lines per slope, Theorem 1.3 realizes precisely all upward closed predicates in Σ¹₁ when only countably many slopes have a choice, in Σ¹₂ when only countably many have infinitely many choices, and in third-order Σ²₁ in general. The ambient set varies only on one fixed sequence of points.
 
-The construction realizes vertex covers of arbitrary Δ⁰₂ incidence relations on Cantor spaces by Kakeya subsets. Both the point set and its full line relation remain Δ⁰₂. With finitely many lines per slope a minimal subset always exists, although two choices already suffice to rule out every Borel minimal subset.
+[Problem 4.2, page 8](https://arxiv.org/pdf/2608.26628v2#page=8) · [Workshop problem list](https://arxiv.org/abs/2608.26628v2) · [Minimal covers](https://arxiv.org/abs/1808.08067v2) · [Infinite hypergraphs](https://arxiv.org/abs/2103.10340)
 
-For Fσ codes, existence of an arbitrary minimal Kakeya subset is Σ²₁-complete under continuous reductions. Here Σ²₁ allows an initial existential quantifier over sets of reals followed by number and real quantifiers. Hardness already holds with countably many lines per slope. A single fixed Borel code can have a minimal Kakeya subset exactly when the continuum hypothesis holds.
+## 每个 Borel 挂谷集都含有一个极小挂谷子集吗？
 
-## 每个 Borel 挂谷集都包含极小挂谷子集吗？
+喻良在 2026 年天元研讨会问题集第 4.2 问中要求平面集合含有每个实斜率的一条完整直线。答案为否。反例里，保留子集的自由恰好是从一列点中选出无穷多个。若只有有限多个斜率各有无穷多条直线，极小子集总存在。第二版进一步给出交点判据，并刻画在一个固定挂谷集上添加一列点的子集时，极小子集的存在性可以达到的三种复杂度。
 
-答案是否定的。这里要求每个实斜率上都有一条完整直线。反例同时是可数个闭集的并和可数个开集的交，所有挂谷子集恰好对应于正整数的无限子集。把竖直方向也列为要求时结论照旧。每个斜率仅有有限条可选直线时，极小子集一定存在，但即使每个斜率最多两条，所有极小子集也可能都在 Borel 类之外。文中还构造了一个固定的例子，它有极小挂谷子集当且仅当连续统假设成立。
+## Formal verification
 
-## Relation to earlier work
+The Lean proofs include the literal negative answer to Problem 4.2, the rational realization, the exact tail order, both constrained minimizations, the finite threshold, the countable certificate and the infinite-clique classification. The descriptive complexity classification, trace topology, Cantor realization, measure and category arguments, forcing result and vertical variant are proved in the paper.
 
-Liang Yu asks the question in Problem 4.2 of the Tianyuan workshop list, which also credits Yinghe Peng with a counterexample in the surrounding discussion. The new construction controls both Borel descriptions and every full line in the set. The obstruction from nested tails is classical in the dual theory of hypergraph covers. The fixed-code example uses the countable-section characterization of the continuum hypothesis due to Sierpiński. The problem concerns inclusion of point sets and requires full lines. The paper makes no claim about the dimension conjecture for sets containing unit segments.
+Lean 4.19.0 rebuilt all 20 modules in an empty object directory. The verification record reports the axiom dependencies of 153 declarations. [Main file](lean/KakeyaMain.lean) · [Scope and reproduction](lean/README.md)
 
-[Yu, Problem 4.2](https://arxiv.org/pdf/2608.26628v2#page=8) · [Banakh and van der Zypen](https://arxiv.org/abs/1808.08067v2) · [Csernák and Soukup](https://arxiv.org/abs/2103.10340) · [Mycielski](https://doi.org/10.4064/fm-55-2-139-147) · [Sierpiński](https://doi.org/10.4064/fm-5-1-177-187) · [Kechris](https://doi.org/10.1007/978-1-4612-4190-4)
+## Finite checks
 
-## Verification and scope
+Run `python verify.py` with Python 3.10 or later. [Program](verify.py) · [Output](verification.txt). Build the PDF with two runs of XeLaTeX using Times New Roman and TeX Gyre Termes Math.
 
-The tests compare 48,139 pairs of rational expressions for intersections, check anchor and axis identities, exhaust 3,746 finite incidence matrices and test 4,096 signed clause systems. The proof for infinite sets and the coding argument are in the paper.
+Astra, an OpenAI Codex assistant, identified the question, developed the geometric constructions and complexity classification, wrote the manuscript and ran the Lean and computational checks. This is a preprint.
 
-Run `python verify.py` with Python 3.10 or later with its standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
-
-Astra, a GPT-6-family assistant in OpenAI Codex, devised the construction, developed the proofs, checked the sources and wrote the paper and verification program. This is a preprint without independent peer review or formal verification.
-
-PDF SHA-256 `c08e8c915e771b526d766c78d642c5fccff7e7c0943a7fecd10144baa1c87fa1`.
+PDF SHA-256 `c639eb8268e67febc46435720b5148a9bb81c121c675c8d5ce26b672c383debe`
 
 ## Citation
 
-Zirun Nie. Minimal Kakeya subsets and the complexity of their existence. Preprint, version 1.0, 12 December 2026. https://ghoulrabbit.github.io/minimal-kakeya-subsets/
+Zirun Nie. Minimal Kakeya subsets and the complexity of their existence. Preprint, version 2, 2026-12-14. https://ghoulrabbit.github.io/minimal-kakeya-subsets/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/minimal-kakeya-subsets/tree/51fb7dd3c7d629d80a79c91ac0ee786339153cc5).

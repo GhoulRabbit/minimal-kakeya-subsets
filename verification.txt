@@ -5,4 +5,7 @@ Three-edge incidence matrices: 3746 minimal covers: 7363
 Signed three-clause systems: 4096 satisfiable: 3159
 Partial assignments tested against pairs: 36864
 Single additions to unblocked tail prefixes: 1022
-Finite and symbolic checks passed. The infinite arguments are in the paper.
+Exact nondegenerate reciprocal identities: 23836
+Graphs on four vertices: 64 cliques containing the last vertex: 185
+Finite rejection/availability cases: 64 witnesses: 72
+All finite checks passed. Infinite statements require separate proofs.

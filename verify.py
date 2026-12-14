@@ -148,9 +148,96 @@ def logic_checks():
                 assert any(not expanded>>j&1 for j in range(m,k+2))
             n+=1
     print("Single additions to unblocked tail prefixes:",n)
-    print("Finite and symbolic checks passed. The infinite arguments are in the paper.")
+
+
+
+def complete_masks(n, rows):
+    """Minimal transversals by the private-row criterion."""
+    return {m for m in range(1 << n) if all(m & r for r in rows)
+            and all(any(m & r == 1 << k for r in rows)
+                    for k in range(n) if (m >> k) & 1)}
+
+
+def clique_checks():
+    # A finite tail has a last element. Condition on omitting the final
+    # vertex x_(n-1), so that every d_i still has a private pair. No claim
+    # about unclipped infinite tails is deduced from this exhaustion.
+    from itertools import combinations
+    n = 4
+    ij = list(combinations(range(n), 2))
+    d = lambda i: 1 << i
+    x = lambda i: 1 << (n + i)
+    tok = lambda h: 1 << (2*n + h)
+    tails = [sum(d(i) for i in range(m,n)) for m in range(n)]
+    pairs = [d(i) | x(j) for i in range(n) for j in range(i,n)]
+    triples = [x(i) | x(j) | tok(h) for h,(i,j) in enumerate(ij)]
+    minimal = complete_masks(2*n+len(ij), tails+pairs+triples)
+    count = 0
+    for g in range(1 << len(ij)):
+        available = (1 << (2*n))-1 | (g << (2*n))
+        got = {m for m in minimal if m & ~available == 0 and not m & x(n-1)}
+        want = set()
+        for jmask in range(1 << (n-1), 1 << n):
+            inside = {h for h,(i,j) in enumerate(ij)
+                      if (jmask >> i) & (jmask >> j) & 1}
+            if all(g & (1 << h) for h in inside):
+                want.add(sum(d(i) for i in range(n)) |
+                         sum(x(i) for i in range(n) if not jmask & (1<<i)) |
+                         sum(tok(h) for h in inside))
+        assert got == want
+        count += len(got)
+    print("Graphs on four vertices:",1 << len(ij),
+          "cliques containing the last vertex:",count)
+
+
+def projection_checks():
+    # Four possible binary strings of length two. A 1 in reject[x]
+    # supplies a singleton, otherwise the pair has the forced vertex e.
+    # At least one omitted candidate simulates the infinite-tail condition.
+    e = 1 << 6
+    x = lambda i: 1 << i
+    t = lambda k: 1 << (4+k)
+    rows = [e] + [x(i) | x(j) for j in range(4) for i in range(j)]
+    rows += [x(i) | t(k) for i in range(4) for k in range(2) if i & (1<<k)]
+    cases = solutions = 0
+    for reject in range(16):
+        tests = [x(i) if reject & x(i) else x(i) | e for i in range(4)]
+        minimal = complete_masks(7, rows+tests)
+        for avail in range(4):
+            allowed = e | 15 | (avail << 4)
+            found = {m for m in minimal if m & 15 != 15 and m & ~allowed == 0}
+            expect = {e | (15 ^ x(i)) | (i << 4) for i in range(4)
+                      if not reject & x(i) and i & ~avail == 0}
+            assert found == expect
+            cases += 1
+            solutions += len(found)
+    print("Finite rejection/availability cases:",cases,"witnesses:",solutions)
+
+
+def reciprocal_checks():
+    from fractions import Fraction as Q
+    tests = 0
+    for a,b,m,n in product(range(-9,10),range(-9,10),range(9),range(8)):
+        if not b:
+            continue
+        c,v = 1+Q(1,n+1),m+1
+        if a == c or a*v+b == 0 or c*v+b == 0:
+            continue
+        x = (-c*v-b)/(a-c)
+        y = a*x+b
+        assert x and y and y == c*(x-v)
+        assert x/y == (v+b/c)/(a*v+b)
+        s = y/x
+        if 4 <= s <= 8 and abs(s-a) >= 1:
+            assert v <= 9*abs(b)
+        tests += 1
+    print("Exact nondegenerate reciprocal identities:",tests)
 
 if __name__=='__main__':
     geometry()
     cover_checks()
     logic_checks()
+    reciprocal_checks()
+    clique_checks()
+    projection_checks()
+    print("All finite checks passed. Infinite statements require separate proofs.")
