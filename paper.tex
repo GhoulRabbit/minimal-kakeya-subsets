@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -30,11 +26,18 @@
 \newcommand{\dir}{\operatorname{dir}}
 \newcommand{\proj}{\operatorname{pr}}
 \hypersetup{pdftitle={Minimal Kakeya subsets and the complexity of their existence},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Minimal Kakeya subsets and the complexity\\ of their existence\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-14 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Minimal Kakeya subsets\\ and the complexity of their existence\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 14 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 We answer a question of Liang Yu by constructing a Borel set containing a line of every real slope but no minimal subset with this property. Only countably many slopes need admit infinitely many lines. With finitely many such slopes a minimal subset always exists, regardless of their multiplicities. The proof isolates the points that can still be deleted after two constrained minimizations. We use these points to classify the effect of adding a prescribed sequence of points to a fixed Kakeya set. Assume at most countably many lines per slope. If only countably many slopes admit a choice, the resulting predicates are exactly the upward closed analytic sets. If only the slopes with infinitely many choices are required to be countable, one obtains the upward closed $\projtwo$ sets. With no restriction on the number of such slopes the class rises to third-order $\high$, again with upward closure. The realizations are simultaneously $F_\sigma$ and $G_\delta$ in the point and line spaces. In the analytic case the variable part of the construction can be confined to closed countable sets of rational points and rational line parameters.
