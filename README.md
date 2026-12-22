@@ -4,13 +4,17 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-14 · 
 
 [Paper page](https://ghoulrabbit.github.io/minimal-kakeya-subsets/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## Does every Borel Kakeya set in the plane contain a minimal Kakeya subset?
+## Minimal Kakeya subsets of Borel sets
+
+Does every Borel Kakeya set in the plane contain a minimal Kakeya subset?
 
 No. Problem 4.2 of Liang Yu concerns whole affine lines of every real slope. The Kakeya subsets in Theorem 1.1 have the exact inclusion order of the infinite subsets of the positive integers. Even their full line sets are simultaneously Fσ and Gδ. Theorems 1.2 and 2.2 give the finite threshold and a countable test by crossings. With at most countably many lines per slope, Theorem 1.3 realizes precisely all upward closed predicates in Σ¹₁ when only countably many slopes have a choice, in Σ¹₂ when only countably many have infinitely many choices, and in third-order Σ²₁ in general. The ambient set varies only on one fixed sequence of points.
 
 [Problem 4.2, page 8](https://arxiv.org/pdf/2608.26628v2#page=8) · [Workshop problem list](https://arxiv.org/abs/2608.26628v2) · [Minimal covers](https://arxiv.org/abs/1808.08067v2) · [Infinite hypergraphs](https://arxiv.org/abs/2103.10340)
 
-## 每个 Borel 挂谷集都含有一个极小挂谷子集吗？
+## Borel 挂谷集的极小挂谷子集
+
+每个 Borel 挂谷集都含有一个极小挂谷子集吗？
 
 喻良在 2026 年天元研讨会问题集第 4.2 问中要求平面集合含有每个实斜率的一条完整直线。答案为否。反例里，保留子集的自由恰好是从一列点中选出无穷多个。若只有有限多个斜率各有无穷多条直线，极小子集总存在。第二版进一步给出交点判据，并刻画在一个固定挂谷集上添加一列点的子集时，极小子集的存在性可以达到的三种复杂度。
 
@@ -24,9 +28,9 @@ Lean 4.19.0 rebuilt all 20 modules in an empty object directory. The verificatio
 
 Run `python verify.py` with Python 3.10 or later. [Program](verify.py) · [Output](verification.txt). Build the PDF with two runs of XeLaTeX using Times New Roman and TeX Gyre Termes Math.
 
-Astra, an OpenAI Codex assistant, identified the question, developed the geometric constructions and complexity classification, wrote the manuscript and ran the Lean and computational checks. This is a preprint.
+Astra, an AI assistant from OpenAI, identified the question, developed the geometric constructions and complexity classification, wrote the manuscript and ran the Lean and computational checks. This is a preprint.
 
-PDF SHA-256 `e90c968c75520bbd3b1a42db53c8d87b46d700475b0aa26c2d72381d189ee662`
+PDF SHA-256 `be0bc3551e82e4fc9a2c96034c2eba86cdf472c8c51ddee6109e7d2f4c221f2b`
 
 ## Citation
 
