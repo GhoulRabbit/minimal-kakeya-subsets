@@ -42,7 +42,7 @@
 \noindent\textbf{Abstract.}
 We answer a question of Liang Yu by constructing a Borel set containing a line of every real slope but no minimal subset with this property. Only countably many slopes need admit infinitely many lines. With finitely many such slopes a minimal subset always exists, regardless of their multiplicities. The proof isolates the points that can still be deleted after two constrained minimizations. We use these points to classify the effect of adding a prescribed sequence of points to a fixed Kakeya set. Assume at most countably many lines per slope. If only countably many slopes admit a choice, the resulting predicates are exactly the upward closed analytic sets. If only the slopes with infinitely many choices are required to be countable, one obtains the upward closed $\projtwo$ sets. With no restriction on the number of such slopes the class rises to third-order $\high$, again with upward closure. The realizations are simultaneously $F_\sigma$ and $G_\delta$ in the point and line spaces. In the analytic case the variable part of the construction can be confined to closed countable sets of rational points and rational line parameters.
 
-\section{A point that completes many lines}
+\section{Minimality of sets containing lines of every slope}
 
 Write $L(a,b)=\{(x,ax+b):x\in\R\}$. We use the convention of Liang Yu in \cite[\S4, pp.~7--8]{tian}. A set $A\subseteq\R^2$ is \emph{Kakeya} if for each $a\in\R$ some $L(a,b)$ lies in $A$. Put
 \[
@@ -249,7 +249,7 @@ Let $K$ be $U\cup\{O\}$ together with all prescribed lines. By construction $K$ 
 
 If a complete $L(a,b)$ misses $O$, the vertical axis gives $b\in\Q$. If $a\ne0$ the horizontal axis gives $-b/a\in\Q$ and hence $a\in\Q$. The exclusion requirement now shows that the line is prescribed or intended. The mark of any complete intended line must have been included. This proves both lists in Theorem~\ref{th:rat}. Every Kakeya subset must contain all unique lines outside the designated slopes, hence all of $K$. This proves the order assertion.
 
-\subsection{Why the exceptional rational sets can be closed}
+\subsection{Closed exceptional sets of rational points}
 
 Countability alone would give an $F_\sigma$ description of the trace, with no corresponding description of its complement. We bound all possible traces at once by recording the reciprocals of the nonzero intercepts. Define $h(t)=t/\max(1,|t|)^2$ and put
 \begin{align*}
@@ -313,7 +313,7 @@ Apply Theorem~\ref{th:rat} once, indexing the vertices by integers and using the
 
 This argument also describes the space of solutions. With the product topology on the traces on the marks, it is homeomorphic to the closed space of branches $(z,w)\in[T]$ satisfying $z\subseteq I$. Each coordinate of a cover reads a finite prefix or a single bit. In the reverse direction, a prefix is present precisely when its node vertex is missing. Thus even the empty space and every nonempty closed subspace of Baire space can occur, by taking the binary coordinate constantly zero.
 
-\subsection{One plane for all graphs}
+\subsection{Simultaneous planar realization of graphs}
 
 Here is a single fixed pattern giving a complete analytic predicate. In addition to its use in the formal proof, it shows how the freedom to skip vertices in an infinite clique is reflected in the family of minimal subsets.
 
@@ -646,7 +646,7 @@ For the upper bound, membership of a point in the set given by a code $a$ is ari
 involve only numbers and reals after $X$ is given. All quantifiers in the middle condition range over $\R$. They express exactly existence of a minimal Kakeya subset when prefixed by $\exists X$. This works for any fixed Borel family by allowing a real code for the family in the second-order formula. The lower bound follows from Lemma~\ref{lem:sat} and the continuous maps just constructed.
 \end{proof}
 
-\subsection{Allowing just a sequence of points to vary}
+\subsection{Variation along a single sequence of points}
 
 In Lemma~\ref{lem:tails} the parameter changes the incidence relation. We next fix all of the edges once and for all. This requires distinguishing the choice of a valuation from the freedom to make points available.
 
@@ -717,8 +717,7 @@ The files also prove the countable incidence realization, the order of the tail 
 The topological and complexity conclusions about classes of inputs and spaces of solutions, the measure and category assertions, the Cantor construction, the forcing argument and the variant with the vertical direction are proved in the text. They are outside the scope of the Lean verification.
 
 \section*{Acknowledgment}
-
-Zirun Nie proposed the research program and requested a formal proof, a stronger treatment of the original problem and an explicit account of the verification. Astra, the GPT-6-family assistant in OpenAI Codex, selected Yu's question, developed the constructions and proofs, checked the sources, wrote both versions of the manuscript and carried out the Lean and finite checks.
+I proposed the research program and requested a formal proof, a stronger treatment of the original problem and an explicit account of the verification. Astra, an AI assistant from OpenAI, selected Yu's question, developed the constructions and proofs, checked the sources, wrote both versions of the manuscript and carried out the Lean and finite checks. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright

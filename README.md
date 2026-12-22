@@ -26,7 +26,7 @@ Run `python verify.py` with Python 3.10 or later. [Program](verify.py) · [Outpu
 
 Astra, an OpenAI Codex assistant, identified the question, developed the geometric constructions and complexity classification, wrote the manuscript and ran the Lean and computational checks. This is a preprint.
 
-PDF SHA-256 `9b6815d458cc9d3c9a6d608fa638b6c100da492f60f0213f533fe620cc1a6536`
+PDF SHA-256 `e90c968c75520bbd3b1a42db53c8d87b46d700475b0aa26c2d72381d189ee662`
 
 ## Citation
 
