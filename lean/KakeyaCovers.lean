@@ -109,7 +109,7 @@ theorem plane_order (hd : Done P G) {E : Set ℕ} :
     plane G D ⊆ plane G E ↔ D ⊆ E := by
   constructor
   · exact fun h _ hm => (mem_mark hd).mp (h ((mem_mark hd).mpr hm))
-  · exact fun h => union_subset_union_right _ (image_subset _ h)
+  · exact fun h => union_subset_union_right _ (Set.image_mono h)
 
 theorem precise (hd : Done P G) : (B ⊆ plane G D ∧ HasLines B) ↔
     ∃ E, E ⊆ D ∧ Hits P E ∧ B = plane G E := by

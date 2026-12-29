@@ -25,14 +25,14 @@ theorem fiber_chain {A : Set Pt} {L : Set Ln}
       apply h.powerset.subset
       rintro D ⟨B,hB,rfl⟩
       exact mono (hc hB).1
-    obtain ⟨_,⟨B,hB,rfl⟩,low⟩ := fin.exists_minimal_wrt id _ (hne.image f)
+    obtain ⟨_,⟨B,hB,rfl⟩,low⟩ := fin.exists_minimal (hne.image f)
     obtain ⟨b,hb⟩ := (hasLines_iff B).mp (hc hB).2.1 a
     refine ⟨b,fun p hp => Set.mem_sInter.mpr ?_⟩
     intro C hC
     have sub : f B ⊆ f C := by
       rcases chain.total hB hC with he | he
       · exact mono he
-      exact (show f B = f C from low _ ⟨C,hC,rfl⟩ (mono he)).subset
+      exact low (y := f C) ⟨C,hC,rfl⟩ (mono he)
     exact (show Whole C (a,b) from sub hb) p hp
   obtain ⟨b,hl⟩ := protect a h
   exact ⟨b,fun p hp => mem_sInter.mpr (fun _ hb => (hc hb).2.2 _ hl p hp)⟩
@@ -56,13 +56,13 @@ theorem inside_pins {A : Set Pt} (ha : HasLines A) (L : Set Ln)
     intro q hq
     exact ⟨hC hq,fun e => hpc ((show q = p from e) ▸ hq)⟩
   have hb : B \ {p} ∈ pinned A L := by
-    refine ⟨diff_subset.trans sub,?_,?_⟩
+    refine ⟨sdiff_subset.trans sub,?_,?_⟩
     · intro a
       obtain ⟨b,he⟩ := hc a
       exact ⟨b,fun x => sm (he x)⟩
     · intro l hl q e
       exact ⟨hB.prop.2.2 l hl q e,fun he => h ⟨l,hl,(show q = p from he) ▸ e⟩⟩
-  have eq := hB.eq_of_le hb diff_subset
+  have eq := hB.eq_of_le hb sdiff_subset
   have hm : p ∈ B \ {p} := eq.symm ▸ hp
   exact hm.2 rfl
 
@@ -74,7 +74,7 @@ theorem pin_list {A : Set Pt} (ha : HasLines A) (avoid : ℝ → ℝ) :
     intro a
     by_cases h : a ∈ bad A
     · have hinf : (fibers A a).Infinite := h
-      obtain ⟨b,hb⟩ := (hinf.diff (finite_singleton (avoid a))).nonempty
+      obtain ⟨b,hb⟩ := (hinf.sdiff (finite_singleton (avoid a))).nonempty
       exact ⟨b,fun _ => hb⟩
     exact ⟨0,fun e => (h e).elim⟩
   choose f hf using pick

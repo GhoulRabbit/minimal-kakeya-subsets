@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-14 · [Version 1, 2026-12-12](https://github.com/GhoulRabbit/minimal-kakeya-subsets/tree/51fb7dd3c7d629d80a79c91ac0ee786339153cc5)
 
-[Paper page](https://ghoulrabbit.github.io/minimal-kakeya-subsets/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+[Paper page](https://ghoulrabbit.github.io/minimal-kakeya-subsets/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification-4.37.1.json)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/minimal-kakeya-subsets/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/minimal-kakeya-subsets/tree/f7c744f040b21324f84feff9d11af8fcaf6c29c7). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## Minimal Kakeya subsets of Borel sets
 
@@ -22,7 +24,7 @@ No. Problem 4.2 of Liang Yu concerns whole affine lines of every real slope. The
 
 The Lean proofs include the literal negative answer to Problem 4.2, the rational realization, the exact tail order, both constrained minimizations, the finite threshold, the countable certificate and the infinite-clique classification. The descriptive complexity classification, trace topology, Cantor realization, measure and category arguments, forcing result and vertical variant are proved in the paper.
 
-Lean 4.19.0 rebuilt all 20 modules in an empty object directory. The verification record reports the axiom dependencies of 153 declarations. [Main file](lean/KakeyaMain.lean) · [Scope and reproduction](lean/README.md)
+Lean 4.37.1 checked all 20 modules. The verification record reports the axiom dependencies of 153 declarations. [Main file](lean/KakeyaMain.lean) · [Scope and reproduction](lean/README.md)
 
 ## Finite checks
 

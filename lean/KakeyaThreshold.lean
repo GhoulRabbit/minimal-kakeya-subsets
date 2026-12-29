@@ -61,8 +61,8 @@ theorem finite_remainder {A : Set Pt} (ha : HasLines A) {F : Set Pt} (hf : F.Fin
     change (p ∈ A ∧ ¬ (p ∈ A ∧ p ∉ B)) ↔ p ∈ B
     exact ⟨fun e => Classical.byContradiction fun h' => e.2 ⟨e.1,h'⟩,
       fun e => ⟨hb e,fun z => z.2 e⟩⟩
-  obtain ⟨B,hB,low⟩ := small.exists_minimal_wrt id _ ⟨A,Subset.rfl,ha⟩
-  exact ⟨B,hB.1,hB.2,fun C sub h => (low C ⟨sub.trans hB.1,h⟩ sub).symm⟩
+  obtain ⟨B,hB,low⟩ := small.isPWO.exists_minimal ⟨A,Subset.rfl,ha⟩
+  exact ⟨B,hB.1,hB.2,fun C sub h => Subset.antisymm sub (low ⟨sub.trans hB.1,h⟩ sub)⟩
 
 theorem finitely_many_infinite_directions {A : Set (ℝ × ℝ)}
     (ha : ∀ a : ℝ, ∃ b : ℝ, ∀ x : ℝ, (x,a*x+b) ∈ A)
@@ -75,7 +75,7 @@ theorem finitely_many_infinite_directions {A : Set (ℝ × ℝ)}
       (show fibers A a ⊆ {b : ℝ | ∀ x : ℝ, (x,a*x+b) ∈ A}
         from fun _ hl x => hl _ rfl)
   obtain ⟨Z,sub,hz,t,ht⟩ := two_rounds (A := A) ha
-  have fin := (((small.prod small).subset (diff_subset (t := {r : ℝ × ℝ | r.1 = r.2}))).image t)
+  have fin := (((small.prod small).subset (sdiff_subset (t := {r : ℝ × ℝ | r.1 = r.2}))).image t)
   obtain ⟨B,hB,hr,hm⟩ := finite_remainder hz fin ht
   exact ⟨B,hB.trans sub,hr,hm⟩
 

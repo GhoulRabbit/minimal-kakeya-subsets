@@ -26,14 +26,14 @@ theorem chain_intersection (A : Set Pt) (small : ∀ a : ℝ, (fibers A a).Finit
     apply (small a).powerset.subset
     rintro D ⟨B,hB,rfl⟩
     exact mono (hc hB).1
-  obtain ⟨_,⟨B,hB,rfl⟩,low⟩ := fin.exists_minimal_wrt id _ (hne.image f)
+  obtain ⟨_,⟨B,hB,rfl⟩,low⟩ := fin.exists_minimal (hne.image f)
   obtain ⟨b,hb⟩ := (hasLines_iff B).mp (hc hB).2 a
   refine ⟨b,fun p hp => Set.mem_sInter.mpr ?_⟩
   intro C hC
   have sub : f B ⊆ f C := by
     rcases chain.total hB hC with he | he
     · exact mono he
-    · exact (show f B = f C from low _ ⟨C,hC,rfl⟩ (mono he)).subset
+    · exact low (y := f C) ⟨C,hC,rfl⟩ (mono he)
   exact (show Whole C (a,b) from sub hb) p hp
 
 theorem finite_multiplicity {A : Set Pt} (h : HasLines A)

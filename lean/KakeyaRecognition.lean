@@ -1,5 +1,5 @@
 import KakeyaStages
-import Mathlib.Data.Real.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 
 open Set Filter Topology
 

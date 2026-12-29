@@ -49,7 +49,7 @@ theorem drift_inj (a : ℝ) : Function.Injective (drift a) := by
 theorem keys_compact (a : ℝ) : IsCompact (keys a) := by
   have h : Tendsto (tick) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have g : Tendsto (drift a) atTop (𝓝 a) := by
-    simpa only [drift, add_zero] using tendsto_const_nhds (x := a) |>.add h
+    simpa only [add_zero] using! tendsto_const_nhds (x := a) |>.add h
   exact g.isCompact_insert_range
 
 theorem keys_countable (a : ℝ) : (keys a).Countable :=

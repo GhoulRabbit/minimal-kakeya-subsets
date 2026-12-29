@@ -18,7 +18,7 @@ def ray (s : ℝ) : Ln := (s,0)
 def wish (n m : ℕ) : Ln := (dir n, -(dir n * value m))
 
 theorem wall_closed : IsClosed wall := by
-  letI : CompactSpace (↥slopes) := isCompact_iff_compactSpace.mp slopes_compact
+  let : CompactSpace (↥slopes) := isCompact_iff_compactSpace.mp slopes_compact
   let E : Set (Pt × (↥slopes)) := {z | z.1.2 = z.2.val * z.1.1}
   have hE : IsClosed E := isClosed_eq (by fun_prop) (by fun_prop)
   have h : wall = {p : Pt | p.1 = 0} ∪ (Prod.fst '' E) := by
@@ -35,8 +35,8 @@ theorem wall_closed : IsClosed wall := by
     (isClosedMap_fst_of_compactSpace E hE)
 
 theorem trace_closed : IsClosed traceSet := by
-  letI : CompactSpace (↥slopes) := isCompact_iff_compactSpace.mp slopes_compact
-  letI : CompactSpace (↥coords) := isCompact_iff_compactSpace.mp coords_compact
+  let : CompactSpace (↥slopes) := isCompact_iff_compactSpace.mp slopes_compact
+  let : CompactSpace (↥coords) := isCompact_iff_compactSpace.mp coords_compact
   let E : Set (Pt × ((↥slopes) × (↥coords))) :=
     {z | z.2.2.val * (z.1.2 - z.2.1.val*z.1.1) = 1}
   have hE : IsClosed E := isClosed_eq (by fun_prop) continuous_const
@@ -104,7 +104,7 @@ theorem mark_caged (m : ℕ) : mark m ∈ cage :=
   wish_caged (wall_xaxis _) (mark_on 0 m)
 
 theorem count_compl {s : Set Pt} (hs : s.Countable) : IsGδ sᶜ := by
-  letI := hs.to_subtype
+  let := hs.to_subtype
   have he : sᶜ = ⋂ p : ↥s, ({p.val} : Set Pt)ᶜ := by
     ext p
     rw [mem_iInter]
@@ -118,7 +118,7 @@ theorem points_regular {A : Set Pt} (base : wallᶜ ⊆ A) (inside : A ∩ wall 
   have ha : IsGδ A := by
     have eq : A = wallᶜ ∪ (cage ∩ (cage \ A)ᶜ) := by
       ext x
-      simp only [mem_union,mem_inter_iff,mem_compl_iff,mem_diff]
+      simp only [mem_union,mem_inter_iff,mem_compl_iff,Set.mem_sdiff]
       constructor
       · intro h
         by_cases hx : x ∈ wall
@@ -129,7 +129,7 @@ theorem points_regular {A : Set Pt} (base : wallᶜ ⊆ A) (inside : A ∩ wall 
         exact Classical.byContradiction fun h' => h ⟨hx,h'⟩
     rw [eq]
     exact wall_closed.isOpen_compl.isGδ.union
-      (cage_closed.isGδ.inter (count_compl (cage_countable.mono diff_subset)))
+      (cage_closed.isGδ.inter (count_compl (cage_countable.mono Set.sdiff_subset)))
   refine ⟨ha, ?_, ha.measurableSet⟩
   have eq : Aᶜ = wall ∩ (A ∩ wall)ᶜ := by
     ext x

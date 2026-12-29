@@ -12,16 +12,15 @@ def safe (x : ℝ) : ℝ := x / (max 1 |x|)^2
 
 theorem safe_cont : Continuous safe := by
   unfold safe
-  refine continuous_id.div (by fun_prop) ?_
+  refine continuous_id.div (show Continuous (fun x : ℝ => (max 1 |x|)^2) by fun_prop) ?_
   intro x
   have hx : 0 < max (1:ℝ) |x| := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  positivity
+  exact (pow_pos hx 2).ne'
 
 theorem safe_eq {x : ℝ} (hx : 1 ≤ |x|) : safe x = 1 / x := by
   have h0 : x ≠ 0 := abs_pos.mp (lt_of_lt_of_le zero_lt_one hx)
   rw [safe, max_eq_right hx, sq_abs]
   field_simp
-  ring
 
 def iVert (z : ℝ × ℝ) : ℝ := - z.1 * safe z.2
 
@@ -42,7 +41,9 @@ theorem coords_compact : IsCompact coords := by
       safe_cont.comp (continuous_snd.comp continuous_fst)
     have h : Continuous (fun z : (ℝ × ℝ) × (ℝ × ℝ) => safe (z.2.1-z.2.2)) :=
       safe_cont.comp (show Continuous (fun z : (ℝ × ℝ) × (ℝ × ℝ) => z.2.1-z.2.2) by fun_prop)
-    exact Continuous.mul (Continuous.mul (Continuous.mul (by fun_prop) g) (by fun_prop)) h
+    exact Continuous.fun_mul (Continuous.fun_mul (Continuous.fun_mul
+      (continuous_fst.comp continuous_fst) g)
+      ((continuous_snd.comp continuous_fst).fun_sub (continuous_fst.comp continuous_snd))) h
   have q := (keys_compact 0).prod (keys_compact 1)
   exact ((keys_compact 0).union (q.image hv)).union
     ((q.prod (slopes_compact.prod slopes_compact)).image hc)
@@ -78,7 +79,7 @@ theorem cross_mem (m n : ℕ) {s f x : ℝ} (hs : s ∈ slopes) (hf : f ∈ slop
     exact (mul_pos hd hv).ne hx
   rw [safe_eq (le_trans (dir_ge n) (le_abs_self _)), safe_eq hfar, ← sub_mul]
   field_simp
-  linear_combination (s-f) * hx
+  linear_combination hx
 
 end Kakeya
 

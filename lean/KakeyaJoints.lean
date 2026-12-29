@@ -60,21 +60,21 @@ theorem block_at {A B : Set Pt} (hm : ∀ C ⊆ B, HasLines C → C = B)
     by_cases h : p ∈ B
     · left
       intro hr
-      have eq := hm _ diff_subset hr
+      have eq := hm _ Set.sdiff_subset hr
       have hp : p ∈ B \ {p} := eq.symm ▸ h
       exact hp.2 rfl
     exact Or.inr h
   rcases fail with h | hout
   · rw [hasLines_iff] at h
-    push_neg at h
+    push Not at h
     obtain ⟨a,ha⟩ := h
     have badline : ∀ b : ↥(fibers A a), ∃ q, On (a,b.val) q ∧ q ∉ B \ {p} := by
       intro b
       by_contra! hh
       exact ha b (fun q hq => hh q hq)
     choose u hu using badline
-    haveI := (hc a).to_subtype
-    refine ⟨range u \ B,(countable_range _).mono diff_subset,disjoint_sdiff_left,Or.inr ?_⟩
+    have := (hc a).to_subtype
+    refine ⟨range u \ B,(countable_range _).mono Set.sdiff_subset,disjoint_sdiff_left,Or.inr ?_⟩
     intro hz
     obtain ⟨b,hl⟩ := (hasLines_iff _).mp hz a
     let k : ↥(fibers A a) := ⟨b,fun q hq => (hl q hq).1.1⟩
@@ -105,7 +105,7 @@ theorem certificate {A : Set Pt} (h : (bad A).Countable)
     · exact hv.2 (ss hpd)
     exact hbad (has_up hr fun _ hq => ⟨⟨hq.1.1,fun hd' => hq.1.2 (ss hd')⟩,hq.2⟩)
   rintro ⟨D,_,hs,he⟩
-  exact rigid_joints hs diff_subset he
+  exact rigid_joints hs Set.sdiff_subset he
 
 end Kakeya
 

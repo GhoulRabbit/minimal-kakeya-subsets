@@ -30,11 +30,11 @@ theorem tends_to_pole (l : Ln) (m : ℕ) :
     Tendsto (fun n => (forbidden l (wish n m))⁻¹) atTop (𝓝 (pole l m)) := by
   have ht : Tendsto tick atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hd : Tendsto dir atTop (𝓝 1) := by
-    simpa only [dir,drift,add_zero] using (tendsto_const_nhds (x := (1:ℝ))).add ht
+    simpa only [dir,drift,add_zero] using! (tendsto_const_nhds (x := (1:ℝ))).add ht
   simp only [reciprocal]
   have h := ((tendsto_const_nhds (x := value m)).add
     ((tendsto_const_nhds (x := l.2)).div hd one_ne_zero)).div_const (l.1*value m+l.2)
-  simpa only [pole,div_one] using h
+  simpa only [pole,div_one] using! h
 
 theorem eventually_different {u : ℕ → ℝ} (hu : Function.Injective u) (b : ℝ) :
     ∀ᶠ i in atTop, u i ≠ b := by
@@ -77,7 +77,7 @@ theorem anchor_inj (a : ℝ) : Function.Injective (anchor a) := by
 theorem lane_limit (a : ℝ) (i : ℕ) :
     Tendsto (lane a i) atTop (𝓝 (anchor a i)) := by
   have h : Tendsto tick atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  simpa only [lane,anchor,add_zero] using (tendsto_const_nhds (x := a)).add
+  simpa only [lane,anchor,add_zero] using! (tendsto_const_nhds (x := a)).add
     (((tendsto_const_nhds (x := tick i)).add h).div_const 2)
 
 end Kakeya

@@ -34,7 +34,7 @@ theorem omissions {D : Set ℕ} (h : Smallest D) : (chosen D).Infinite := by
   obtain ⟨m,hb⟩ := hf.bddAbove
   obtain ⟨r,hr,he⟩ := hc.2.2 (m+1)
   have h' := delete_aux (r := r) hc (fun i hi => lt_of_le_of_lt (hb hi) hr)
-  have eq := h.2 _ diff_subset ((rules_iff _).mpr h')
+  have eq := h.2 _ Set.sdiff_subset ((rules_iff _).mpr h')
   have hmem : aux r ∈ D \ {aux r} := eq.symm ▸ he
   exact hmem.2 rfl
 

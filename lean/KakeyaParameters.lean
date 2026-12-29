@@ -18,7 +18,7 @@ theorem ordinary_regular : IsGδ ordinary ∧ IsGδ ordinaryᶜ := by
   exact ⟨a.isGδ.inter b.isOpen_compl.isGδ, a.isOpen_compl.isGδ.union b.isGδ⟩
 
 theorem enclosure_closed : IsClosed enclosure := by
-  letI : CompactSpace (↥coords) := isCompact_iff_compactSpace.mp coords_compact
+  let : CompactSpace (↥coords) := isCompact_iff_compactSpace.mp coords_compact
   let E : Set (Ln × ↥coords) := {z | z.2.val * z.1.2 = 1}
   have hE : IsClosed E := isClosed_eq (by fun_prop) continuous_const
   have eq : enclosure = (Prod.fst ⁻¹' slopes) ∩ (Prod.fst '' E) := by
@@ -65,12 +65,12 @@ theorem parameters_regular (hd : Done P G) (D : Set ℕ) :
   have hf : F ⊆ enclosure := inter_subset_right
   have eq : F = enclosure ∩ (enclosure \ F)ᶜ := by
     ext x
-    simp only [mem_inter_iff,mem_compl_iff,mem_diff]
+    simp only [mem_inter_iff,mem_compl_iff,Set.mem_sdiff]
     exact ⟨fun h => ⟨hf h,fun z => z.2 h⟩,fun h => Classical.byContradiction
       (fun e => h.2 ⟨h.1,e⟩)⟩
   have reg : IsGδ F := by
     rw [eq]
-    exact enclosure_closed.isGδ.inter (count_compl (enclosure_countable.mono diff_subset))
+    exact enclosure_closed.isGδ.inter (count_compl (enclosure_countable.mono Set.sdiff_subset))
   rw [parameters_split hd D,compl_union]
   exact ⟨ordinary_regular.1.union reg,
     ordinary_regular.2.inter (count_compl (enclosure_countable.mono hf))⟩

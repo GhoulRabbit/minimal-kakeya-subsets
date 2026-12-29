@@ -38,7 +38,7 @@ theorem perform (b : Book P) {f : ℝ} (hf : f ∈ slopes) (p : Pt) (l : Ln) :
   obtain ⟨u,su,hu⟩ := step'
   obtain ⟨t,ut,ht⟩ := exclude_line u l
   refine ⟨t, (bs.trans su).trans ut, ?_, ?_,ht⟩
-  · exact fun hn => image_subset _ (su.trans ut).1 (hs hn)
+  · exact fun hn => Set.image_mono (su.trans ut).1 (hs hn)
   · intro h
     obtain ⟨k,hk,e⟩ := hu h
     exact ⟨k,ut.1 hk,e⟩

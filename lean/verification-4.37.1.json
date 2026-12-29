@@ -1,0 +1,992 @@
+{
+  "auditImports": [
+    "KakeyaTheorem.lean"
+  ],
+  "axiomChanges": {
+    "Kakeya.vx_ne": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "Kakeya.RatVal.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.ofNat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.RatVal.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.Whole.up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.Yu42": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.add_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.add_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.all_at_slope_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.all_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.ambient_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.anchor_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.bank_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.bank_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.base_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.block_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.cage_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.cage_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.chain_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.choice_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.choice_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.classify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.classify_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.common_enclosures": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.complete_wish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.coords_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.coords_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.count_compl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.countable_realization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.cross_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.cross_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.default_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.deletable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.delete_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.dir_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.dir_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.dir_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.dir_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.drift_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.encl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.enclosure_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.enclosure_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.eventually_different": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.exclude_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fewer_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fiber_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fill_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fill_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.finite_multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.finite_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.finitely_many_infinite_directions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fixed_plane": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.forbidden_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.forced_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.full_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.full_suspect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.gap_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.good_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.grid_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.grid_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.grid_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.grid_infinite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.grid_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.hasLines_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.has_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.inside_pins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.joints_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.keep_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.keys_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.keys_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.keys_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.keys_infinite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.lane_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.lane_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.line_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.many_far": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.mark_caged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.mark_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.mark_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.mem_busy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.mem_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.minimal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.miss_sequence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.near_wish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.of_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.omissions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.on_thru": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.ordinary_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.ordinary_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.other_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.parameters_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.parameters_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.perform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.pin_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.plane_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.plane_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.plane_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.points_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.precise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat_coord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat_keys": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rat_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rational_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rational_points": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.reciprocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.recover_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.recover_token": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.recover_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.remote_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.remove_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.required_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rigid_joints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.rules_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.safe_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.safe_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.slopes_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.slopes_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.slopes_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.slopes_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.stages": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.suspects_countable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tail_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tail_subsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tends_to_pole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.thru_avoids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tick_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tick_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.tk_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.token_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.trace_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.two_rounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.unbounded_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.usable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.value_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.value_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.vert_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.vx_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.wall_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.wall_xaxis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.wall_yaxis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.wish_axis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kakeya.wish_caged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "KakeyaDirections.lean",
+      "sha256": "d8df4d4c0bc72902ecef7faf3b242b929ba2c44c16e4ffc80d59f6e957454b9b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaDirections.lean"
+      ],
+      "path": "KakeyaCoordinates.lean",
+      "sha256": "809543503791a7d372409340e6a9fdee1a14b0df6a262d5f24e2c89fabd9141b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaCoordinates.lean"
+      ],
+      "path": "KakeyaLocus.lean",
+      "sha256": "88a4da868fb71275e82211a31fd3552db84a59385b05a5642181c92f261d175a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaLocus.lean"
+      ],
+      "path": "KakeyaBook.lean",
+      "sha256": "574576904fca53c98645bfb95222864fc81dda4adddb053aea4621075fe7f007",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaBook.lean"
+      ],
+      "path": "KakeyaFill.lean",
+      "sha256": "f7dd47e5270e89ec1710b20ca9b76e8ba287fdf67fbe03b489d8fc123d9359a5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaFill.lean"
+      ],
+      "path": "KakeyaRays.lean",
+      "sha256": "f6d0a52643dc408bf6f09a58644ccaa50ad545481280ed1e24afce3636852cc8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaRays.lean"
+      ],
+      "path": "KakeyaExclude.lean",
+      "sha256": "0c183239f98c346e178e55cb495324623fcc4d3f5f582f23a0e047cb7252d101",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaExclude.lean"
+      ],
+      "path": "KakeyaStages.lean",
+      "sha256": "5dcfecbdf8f79e84947398545905614dcfa9f5466f41331414af4c05c28bb5dc",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaStages.lean"
+      ],
+      "path": "KakeyaRecognition.lean",
+      "sha256": "233954d9833f9e2b27629d478849b618d91c8948f45f7f03dce59e22b61fb54e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaRecognition.lean"
+      ],
+      "path": "KakeyaCovers.lean",
+      "sha256": "3e6bcb0deff5766e31eb6e80f88d14b8023d963e6213409689d6918fdff2cfe6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaCovers.lean"
+      ],
+      "path": "KakeyaParameters.lean",
+      "sha256": "27b4350e31b51433e9192444a802181500a0d599a0f97846e30f106f4421c320",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaParameters.lean"
+      ],
+      "path": "KakeyaMain.lean",
+      "sha256": "1fcdaeb5232a1fa7aa25b628c6b7c06dfbe6eca30d0db76b4f325c034367791c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaMain.lean"
+      ],
+      "path": "KakeyaMinimal.lean",
+      "sha256": "dd060eff33dd569b1c7558ff474d19dc05eb2efe996631a4997805ee15fc9013",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaMinimal.lean"
+      ],
+      "path": "KakeyaClique.lean",
+      "sha256": "751cf09bce77d40e4a3726c40d8fae67c7ea0da95cabcf447c6e00f6259ea6e1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaMinimal.lean"
+      ],
+      "path": "KakeyaPins.lean",
+      "sha256": "737758ee1e1f354c7e709fa42e42efb467bfb2e745114acd253a443aaa9516e3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaClique.lean"
+      ],
+      "path": "KakeyaReduction.lean",
+      "sha256": "e41df8bdd9bcb4ed8ace4231388c7294a1d37fa658545003449a69c6700dd48c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaPins.lean"
+      ],
+      "path": "KakeyaThreshold.lean",
+      "sha256": "081b36f2e821c770ee12e2a54a18e3cd77cd90ba56c142852091db917cc17070",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaReduction.lean"
+      ],
+      "path": "KakeyaRational.lean",
+      "sha256": "e5d11fbc33419e089c27c998a10c5fce42bd96b23df54acbd26a18133fd24cc1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaThreshold.lean"
+      ],
+      "path": "KakeyaJoints.lean",
+      "sha256": "ed4eadb1cd9deaea4f681c33f26f1c32beac399a5f6fd83f488af5e48c21da7d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "KakeyaJoints.lean",
+        "KakeyaRational.lean"
+      ],
+      "path": "KakeyaTheorem.lean",
+      "sha256": "3f2d9f67a7225c652cbbc71277db740722f318f0e6416cf6bbf16f99cb372da4",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "f7c744f040b21324f84feff9d11af8fcaf6c29c7",
+  "priorAxiomCount": 153,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 20,
+  "warningCount": 0
+}

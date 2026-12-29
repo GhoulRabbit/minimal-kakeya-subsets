@@ -58,7 +58,7 @@ theorem fill_point {P : Pattern} (s : Book P) {p : Pt} (hp : Needed P p) :
   let avoid := s.d ∪ mark '' Iic N
   have hfin : avoid.Finite := s.df.union ((finite_Iic _).image _)
   have hb := (s.gf.image Prod.fst).union (hfin.image (joining p))
-  obtain ⟨f,⟨hf,hfar⟩,hnew⟩ := ((many_far a).diff hb).nonempty
+  obtain ⟨f,⟨hf,hfar⟩,hnew⟩ := ((many_far a).sdiff hb).nonempty
   have avoid_all : ∀ q ∈ avoid, ¬On (thru p f) q := by
     intro q hq
     have neq : p ≠ q := by

@@ -44,7 +44,7 @@ theorem deletable (hd : Done tails G) (sub : B ⊆ plane G univ) (rich : HasLine
   obtain ⟨m,hm⟩ := he.nonempty
   refine ⟨m,(mem_mark hd).mpr hm,?_⟩
   rw [remove_mark hd, line_test hd, unbounded_iff]
-  exact he.diff (finite_singleton m)
+  exact he.sdiff (finite_singleton m)
 
 theorem tail_order :
     ∃ K : Set (ℝ × ℝ), (∀ m, mark m ∉ K) ∧
@@ -86,7 +86,7 @@ theorem Yu42 :
   intro claim
   obtain ⟨B,sub,hB,hmin⟩ := claim A meas hA
   obtain ⟨_,_,_,_,_,_,_,m,hm,hred⟩ := test B sub hB
-  have eq := hmin (B \ {mark m}) diff_subset hred
+  have eq := hmin (B \ {mark m}) Set.sdiff_subset hred
   have h : mark m ∈ B \ {mark m} := eq.symm ▸ hm
   exact h.2 rfl
 
